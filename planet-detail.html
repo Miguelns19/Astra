@@ -4,6 +4,7 @@
 <head>
     <link rel="stylesheet" href="css/style.css">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ASTRA | Explore o Universo</title>
 </head>
 
@@ -20,21 +21,58 @@
         <h2 class="logo">✦ ASTRA</h2>
 
         <nav>
-            <a href="./index.html">Início</a>
-            <a href="#planetas">Planetas</a>
-            <a href="#descobertas">Descobertas</a>
-            <a href="#sobre">Sobre</a>
+            <a href="./index.html#inicio">Início</a>
+            <a href="./index.html#planetas">Planetas</a>
+            <a href="./sobre.html">Sobre</a>
         </nav>
     </header>
 
     <div class="main-detail">
-        <img class="imagem-planeta-detail" src="imagens/terra.png" alt="Planeta Terra">
+        <img id="imagem-planeta" class="imagem-planeta-detail" src="imagens/terra.png" alt="Planeta Terra">
         <div class="desc-planeta">
-            <h1>Terra</h1>
-            <h3>O terceiro planeta do Sistema Solar.</h3>
+           
+            <!-- id: o JS vai localizar o elemento especifico dentro do HTML -->
+            <h1 id="nome-planeta">Terra</h1> 
+
+            <h3 id="descricao-planeta">O terceiro planeta do Sistema Solar.</h3>
+
+            <div class="info-planeta">
+
+                <!-- cada span tem o id pra que o JS localize e preencha cada informacao -->
+                <h2>Informacoes principais</h2>
+                <p>Diametro: <span id="diametro-planeta"></span></p>
+                <p>Temperatura: <span id="temperatura-planeta"> </span></p>
+                <p>Rotacao: <span id="rotacao-planeta"></span></p>
+                <p>Translacao: <span id="translacao-planeta"></span></p>
+                <p>Distancia do Sol: <span id="distancia-planeta"></span></p>
+
+            </div>
+
+            <div class="curiosidade-planeta">
+
+                <!-- area que contem as infos sobre curiosidades dos planetas -->
+                <h2>Voce sabia?</h2>
+                <p id="curiosidade-planeta"></p>
+
+            </div>
+
         </div>
 
     </div>
+
+    <div class="navegacao-planetas"> <!-- organiza as setas -->
+
+        <a id="planeta-anterior" class="seta-planeta"> <!-- controla aparecia dos botoes e identifica o botao de voltar -->
+            ← Anterior
+        </a>
+
+        <a id="planeta-proximo" class="seta-planeta"> <!-- identifica o botao de avancar -->
+            Proximo →
+        </a>
+    </div>
+
+    <!-- W: coneccao do arquivo JS a pagina -->
+ <script src="js/planetas.js"></script>
 
 </body>
 

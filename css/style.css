@@ -90,26 +90,14 @@ p {
     transform: scale(1.2);
 }
 
-/* .terra:hover {
-    filter: drop-shadow(0 0 30px rgba(89, 253, 133, 0.35));
-}
-
-.marte:hover {
-    filter: drop-shadow(0 0 30px rgba(255, 55, 0, 0.35));
-} */
-
-
-
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 50px;
-    
+    padding: 10px 50px;
     position: sticky;
     top: 0;
     z-index: 10;
-    background-color: #080d20;
 }
 
 .logo {
@@ -185,24 +173,114 @@ nav a:hover {
     animation-delay: 4s;
 }
 
-.imagem-planeta-detail{
-    margin-left: -250px;
-    height: 900px;
+/* W: tamanho do planeta na pagina propria dele */
+.imagem-planeta-detail {
+    width: 750px; /* W: largura do planeta*/
+    height: 750px;
+    margin-left: -100px;
+    object-fit: cover;
     animation: girar 120s linear infinite;
-    animation-play-state: running;
+    flex-shrink: 0; /* W: vai impedir que a flexbox diminua a imagem pra acomodar os textos/infos*/
 }
 
-.main-detail{
+/* W: deixar a imagem e texto lado a lado */
+.main-detail {
     display: flex;
     flex-direction: row;
     align-items: center;
+    min-height: 85vh;
+    overflow: hidden;
 }
 
-.desc-planeta{
-    margin: 50px;
+/* W: reservarr espaco para as infos/texto */
+.desc-planeta {
+    flex: 1;
+    min-width: 0;
+    margin: 40px;
     display: flex;
     flex-direction: column;
-    align-items: start;
+    align-items: flex-start;
+}
+
+/* W: informacoes cientificas */
+.info-planeta {
+    width: 100%; /*100% pra poder aproveitar os espacos da tela*/
+    margin-top: 20px;
+}
+
+/* W: estilo de titulo das infos */
+.info-planeta h2 {
+    color: #a78bfa;
+    font-size: 25px;
+}
+
+/* W: organizar cada info em uma linha */
+.info-planeta p {
+    display: flex;
+    justify-content: space-between; /*separar o nome da info*/
+    text-align: left;
+    font-size: 18px;
+    padding: 12px 0;
+    border-bottom: 1px solid #30364b; /*linha divisoria*/
+    margin: 0;
+}
+
+/* W: desctacar valores das infos */
+.info-planeta span {
+    color: white;
+    font-weight: bold; /*destaca os valores*/
+}
+
+/* estilo da caixa de curiosidades */
+.curiosidade-planeta {
+    width: 100%;
+    box-sizing: border-box; /*impede que a caixa ultrapasse a largura disponivel*/
+    background-color: #141d39;
+    border-left: 4px solid #a78bfa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* W: estilo do titulo da curiosidade */
+.curiosidade-planeta h2 {
+    color: #a78bfa;
+    font-size: 22px;
+    margin-top: 0;
+}
+
+/* W: estilo do texto */
+.curiosidade-planeta p {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.6; /*espacamento entre as linhas*/
+    margin: 0;
+}
+
+/* W: deixas as setas separadas */
+.navegacao-planetas {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 50px;
+}
+
+/* W: estilo das setas anterior e proximo */
+.seta-planeta {
+    background-color: #141d39;
+    color: #b8c2df;
+    border: 1px solid #a78bfa;
+    border-radius: 12px;
+    padding: 15px 25px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s; 
+}
+
+/* W: destaque ao passar o mouse */
+.seta-planeta:hover {
+    background-color: #a78bfa;
+    color: white;
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.4);
 }
 
 @keyframes pulsar {
@@ -224,134 +302,242 @@ nav a:hover {
     }
 }
 
-/* W: centralizar circulo inteiro na area de 320px de altura */
+/* W: centralizar circulo inteiro na area de 800px de altura */
 .sistema-solar {
     height: 800px;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
+    margin: 100px;
 }
 /* W: Forma do SOL e cores*/
 .sol {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
     margin: 20px auto;
     border-radius: 50%;
     background-color: #ffc34d;
+    background: radial-gradient(circle, #fff5b0, #ffc34d, #ff8c00);
+    box-shadow: 0 0 40px rgba(255, 166, 0, 0.6);
     color: #382000;
+    position: relative; /* W: Mantem o link apenas dentro do sol*/
+    cursor: pointer; /* W: o sol pode ser clicado*/
 }
 
-/* controla as caracteristicas compartilhadas(formato e posicao das orbitas) */
+/* W: controla as caracteristicas compartilhadas(formato e posicao das orbitas) */
 .orbita {
     position: absolute;
     border: 1px solid #555;
     border-radius: 50%;
+    pointer-events: none; /* W: permite o mouse atravessar a orbita */
 }
 
-/* controla as caracteristicas compartilhadas pelos planetas(formato e posicao dos planetas) */
+/* W: pausar orbita ao passar o mouse sobre planeta */
+.orbita:has(> .planeta-orbita:hover), /* W: :has() verifica se existe um elemento que atende uma condicao dentro de outro elemento (verifica se o mouse esta sobre o planeta pra pausar)*/
+.orbita-lua:has(> .lua:hover) {
+    animation-play-state: paused;
+}
+
+/* W: controla as caracteristicas compartilhadas pelos planetas(formato e posicao dos planetas) */
 .planeta-orbita {
     position: absolute;
     border-radius: 50%;
     top: 50%;
     left: 100%;
     transform: translate(-50%, -50%);
+    box-shadow: inset -6px -6px 12px rgba(0, 0, 0, 0.65); /* W: sombra dentro dos planetas com controle de deslocamento (-6px -6px),
+controle de desfoque (12px) e densidade da sombra no RGBA*/
+    cursor: pointer;
+    transition: filter 0.3s ease;
+    pointer-events: auto; /* W: permite a interacao entre planetas e mouse */
+    /* W: compensa a rotacao da orbita mantendo o planeta eo card nome na horizontal */
+    animation: contra-orbitar linear infinite;
+    animation-duration: inherit; /* W: pega o tempo de animacao da propria orbita (imherit: herdar) */
+    animation-play-state: inherit; /* W: garante que o planeta nao gire sobre si quando a orbita parar*/
+}
+
+/* W: o link ocupa a superficie do planeta */
+.link-planeta {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* W: controla a animacao de destaque ao passar o mouse sobre planeta */
+.planeta-orbita:hover {
+    filter: brightness(1.4) drop-shadow(0 0 8px rgba(167, 139, 250, 0.7));
+}
+
+/* W: controla nome do planeta ao passar o mouse */
+.planeta-orbita:hover::before {
+    content: attr(data-nome);
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #141d39;
+    color:white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    white-space: nowrap;
+    pointer-events: none;
 }
 
 /* W: controla diametro e velocidade da orbita*/
 .orbita-mercurio {
-    width: 130px;
-    height: 130px;
+    width: 200px;
+    height: 200px;
     animation: orbitar 8s linear infinite;
 }
 
 /* W: tamanho e cor do planeta */
 .mercurio {
-    width: 12px;
-    height: 12px;
-    background-color: #a3a3a3;
+    width: 20px;
+    height: 20px;
+    background:
+    radial-gradient(circle at 25% 25%, #595959 0 10%, transparent 12%), /* W: simular crateras do planeta*/
+    radial-gradient(circle at 65% 60%, #686868 0 12%, transparent 16%),
+    radial-gradient(circle at 20% 80%, #505050 0 10%, transparent 14%),
+    radial-gradient(circle at 80% 80%, #777777 0 6%, transparent 10%),
+    linear-gradient(135deg, #c4c4c4, #727272); /* W: rcor rochosa de mercurio */
 }
 
 /* W: controla tamanho e velocidade da orbita*/
 .orbita-venus {
-    width: 190px;
-    height: 190px;
+    width: 300px;
+    height: 300px;
     animation: orbitar 15s linear infinite;
 }
 
 /* W: tamanho e cor do planeta */
 .venus {
-    width: 18px;
-    height: 18px;
-    background-color: #d6b47c;
+    width: 35px;
+    height: 35px;
+    background:  /* W: simular nuvens e a atmosfera de venus */
+    radial-gradient(ellipse at 25% 30%, #f5dfa3 0 15%, transparent 40%),
+    radial-gradient(ellipse at 70% 65%, #b88746 0 20%, transparent 45%),
+    linear-gradient(135deg, #f2d49b, #c49a55, #8c6239);
 }
 
 /* W: controla tamanho e velocidade da orbita*/
 .orbita-terra {
-    width: 250px;
-    height: 250px;
+    width: 400px;
+    height: 400px;
     animation: orbitar 24s linear infinite;
 }
 
+
 /* W: tamanho e cor do planeta */
 .terra-orbita {
-    width: 20px;
-    height: 20px;
-    background-color: #4287f5;
+    width: 38px;
+    height: 38px;
+    background: /* W: cria regioes esverdeadas*/
+    radial-gradient(ellipse at 30% 25%, #549c53 0 15%, transparent 18%), /* W: ellipse: deixa as regioes verdes circulares, transparent: permite enxergar o oceano*/
+    radial-gradient(ellipse at 70% 60%, #437d42 0 20%, transparent 24%),
+    radial-gradient(ellipse at 25% 80%, #549c53 0 12%, transparent 16%),
+    linear-gradient(135deg, #60a5fa, #174b9c); /* W: varia os tons de azul do oceano */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* W: diametro e velocidade da orbita da lua*/
+.orbita-lua {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 1px dashed #777; /* W: dashed transforma a linha da orbita da terra em linha pontilhada */
+    border-radius: 50%;
+    animation: orbitar 4s linear infinite;
+    pointer-events: none;
+}
+
+/* W: tamanho e cor da lua */
+.lua {
+    width: 15px;
+    height: 15px;
+    background:
+    radial-gradient(circle at 30% 35%, #777 0 15%, transparent 25%),
+    radial-gradient(circle at 70% 65%, #888 0 12%, transparent 22%),
+    linear-gradient(135deg, #dddddd, #999999);
 }
 
 /* W: controla tamanho e velocidade da orbita*/
 .orbita-marte {
-    width: 310px;
-    height: 310px;
+    width: 500px;
+    height: 500px;
     animation: orbitar 35s linear infinite;
 }
 
 /* W: tamanho e cor do planeta */
 .marte-orbita {
-    width: 15px;
-    height: 15px;
-    background-color: #c45b36;
+    width: 25px;
+    height: 25px;
+    background: /* W: cria regioes esverdeadas*/
+    radial-gradient(circle at 30% 25%, #e89a65 0 10%, transparent 25%), /* W: ellipse: deixa as regioes verdes circulares, transparent: permite enxergar o oceano*/
+    radial-gradient(circle at 65% 60%, #732e1c 0 12%, transparent 30%),
+    radial-gradient(circle at 20% 80%, #9c4025 0 15%, transparent 30%),
+    linear-gradient(135deg, #df7950, #8c321d); /* W: varia os tons de azul do oceano */
 }
 
 /* W: controla tamanho e velocidade da orbita*/
 .orbita-jupiter {
-    width: 410px;
-    height: 410px;
+    width: 600px;
+    height:600px;
     animation: orbitar 60s linear infinite;
 }
 
 /* W: tamanho e cor do planeta */
 .jupiter {
-    width: 42px;
-    height: 42px;
-    background-color: #c99b70;
+    width: 49px;
+    height: 49px;
+    background: linear-gradient( /* W: transicao gradual entre as cores*/
+        15deg, /* W: inclinacao*/
+        #a67c52 0%,
+        #d6b78c 20%,
+        #ede0c4 35%,
+        #b87950 45%,
+        #d6b78c 60%,
+        #ede0c4 75%,
+        #a67c52 90%
+    );
 }
 
 /* W: controla tamanho e velocidade da orbita*/
 .orbita-saturno {
-    width: 520px;
-    height: 520px;
+    width: 700px;
+    height: 700px;
     animation: orbitar 85s linear infinite;
 }
 
 /* W: tamanho e cor do planeta */
 .saturno {
-    width: 35px;
-    height: 35px;
-    background-color: #d9c28f;
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(
+        15deg,
+        #a38a60 0%,
+        #d9c28f 20%,
+        #f0dfb4 35%,
+        #c2a879 50%,
+        #e8d5a5 65%,
+        #b59a6b 85%
+    );
 }
 
 /* W: anel de saturno */
 .saturno::after /* W: o after cria um elemento adicional sem que precisemos colocar outra tag no HTML*/
 {   content: ""; /* W: cria o pseudoelemento vazio */
     position: absolute;
-    width: 55px;
-    height: 12px;
-    border: 3px solid #b5a17b; /* W: desenho do anel */
+    width: 80px;
+    height: 25px;
+    border: 4px double #c9b58e; /* W: desenho do anel, double duplica o anel  */
     border-radius: 50%; /* W: anel vira eclipse */
     top: 50%;
     left: 50%;
@@ -360,30 +546,47 @@ nav a:hover {
 
 /* W: controla tamanho e velocidade da orbita*/
 .orbita-urano {
-    width: 620px;
-    height: 620px;
+    width: 800px;
+    height: 800px;
     animation: orbitar 120s linear infinite;
 }
 
 /* W: tamanho e cor do planeta */
 .urano {
-    width: 26px;
-    height: 26px;
-    background-color: #91d5e2;
+    width: 42px;
+    height: 42px;
+    background: linear-gradient( /* W: simula atmosfera de urano */
+    15deg,
+    #4d929e 0%,
+    #80c4ce 25%,
+    #b5e3e7 45%,
+    #91d5e2 60%,
+    #65acba 80%,
+    #4d929e 100%
+);
 }
 
 /* W: controla tamanho e velocidade da orbita*/
 .orbita-netuno {
-    width: 720px;
-    height: 720px;
+    width: 900px;
+    height: 900px;
     animation: orbitar 160s linear infinite;
 }
 
 /* W: tamanho e cor do planeta */
 .netuno {
-    width: 25px;
-    height: 25px;
-    background-color: #4169b8;
+    width: 40px;
+    height: 40px;
+    background: /* W: simula atmosfera de netuno */
+    radial-gradient(ellipse at 65% 60%, #365c99 0 10%, transparent 25%),
+    linear-gradient(
+        15deg,
+        #31578c 0%,
+        #6897ca 25%,
+        #96b9dc 45%,
+        #527fb8 65%,
+        #31578c 100%
+    );
 }
 
 
@@ -396,3 +599,239 @@ nav a:hover {
         transform: rotate(360deg);
     }
 }
+
+/* W: manter o card nome na horizontal*/
+@keyframes contra-orbitar {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(-360deg);
+    }
+}    
+
+/* centralizar conteudo */
+.sobre-projeto {
+    text-align: center;
+    padding: 50px 30px;
+}
+
+.sobre-projeto h2 {
+    color: #a78bfa;
+    font-size: 30px;
+    margin-top: 60px;
+}
+
+/* W: deixar grupo lado a lado */
+.membros-geppetto {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+/* W: cards do grupo */
+.card-membro {
+    background-color: #141d39;
+    border: 1px solid #30364b;
+    border-radius: 20px;
+    padding: 30px;
+    width: 250px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+/* W: tamanho e formato das fotos do card membro */
+.foto-membro {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #a78bfa;
+}
+
+/* W: destaque ao passar o mouse */
+.card-membro:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+}
+
+/* W: adapta o layout pra outras telas */
+@media (max-width: 900px) {
+
+    /* W: posiciona a imagem acima das informacoes */
+    .main-detail {
+        flex-direction: column;
+    }
+
+    /* W: redimensiona a imagem de acordo coma  tela */
+    .imagem-planeta-detail {
+        width: 80%;
+        height: auto;
+        margin-left: 0;
+        object-fit: contain;
+    }
+
+    /* W: organiza as informacoes dos planetas */
+    .desc-planeta {
+        width: 90%;
+        margin: 20px auto;
+    }
+
+    .desc-planeta h1 {
+        font-size: 45px;
+    }
+
+    .info-planeta p {
+        font-size: 14px;
+        gap: 15px;
+    }
+
+    /* W: ajusta as setas de navegacao */
+    .navegacao-planetas {
+        padding: 20px;
+    }
+
+    /* W: adapta o menu para outras telas */
+header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+}
+
+nav {
+    gap: 20px;
+}
+
+nav a {
+    font-size: 16px;
+}
+
+/* W: diminui o tamanho dos titulos */
+h1 {
+    font-size: 40px;
+}
+
+/* W: deixa os cards em uma coluna */
+.membros-geppetto {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.card-membro {
+    width: 90%;
+    max-width: 250px;
+    box-sizing: border-box;
+}
+
+/* W: adapta o sistema solar ao tamanho da tela */
+.sistema-solar {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 40px auto;
+}
+
+/* W: redimensiona as orbitas proporcionalmente */
+.orbita-mercurio {
+    width: 21%;
+    height: 21%;
+}
+
+.orbita-venus {
+    width: 32%;
+    height: 32%;
+}
+
+.orbita-terra {
+    width: 42%;
+    height: 42%;
+}
+
+.orbita-marte {
+    width: 53%;
+    height: 53%;
+}
+
+.orbita-jupiter {
+    width: 64%;
+    height: 64%;
+}
+
+.orbita-saturno {
+    width: 74%;
+    height: 74%;
+}
+
+.orbita-urano {
+    width: 85%;
+    height: 85%;
+}
+
+.orbita-netuno {
+    width: 95%;
+    height: 95%;
+}
+
+/* W: reduz o tamanho dos planetas para cada tela */
+.sol {
+    width: 35px;
+    height: 35px;
+    font-size: 10px;
+}
+
+.mercurio {
+    width: 8px;
+    height: 8px;
+}
+
+.venus {
+    width: 14px;
+    height: 14px;
+}
+
+.terra-orbita {
+    width: 16px;
+    height: 16px;
+}
+
+.marte-orbita {
+    width: 11px;
+    height: 11px;
+}
+
+.jupiter {
+    width: 22px;
+    height: 22px;
+}
+
+.saturno {
+    width: 20px;
+    height: 20px;
+}
+
+.saturno::after {
+    width: 32px;
+    height: 10px;
+    border-width: 2px;
+}
+
+.urano, .netuno {
+    width: 18px;
+    height: 18px;
+}
+
+.orbita-lua {
+    width: 26px;
+    height: 26px;
+}
+
+.lua {
+    width: 6px;
+    height: 6px;
+}
+
+}
+
